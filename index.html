@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS WEB STUDIO — Criação de Sites e Soluções Digitais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            void: '#030508',
+            abyss: '#060B14',
+            navy: '#0A162E',
+            electric: '#0066FF',
+            neon: '#00F0FF',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #030508;
+      --bg-navy: #0a162e;
+      --accent-primary: #0066ff;
+      --accent-glow: #00f0ff;
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: #f8fafc;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    .grid-bg {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(0, 102, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 102, 255, 0.06) 1px, transparent 1px);
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(10, 22, 46, 0.72), rgba(6, 11, 20, 0.92));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 240, 255, 0.42);
+      box-shadow: 0 18px 40px -12px rgba(0, 102, 255, 0.28);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #0044cc);
+      box-shadow: 0 0 24px rgba(0, 102, 255, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 0 32px rgba(0, 240, 255, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(10, 22, 46, 0.7);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 102, 255, 0.16);
+      border-color: var(--accent-glow);
+    }
+
+    .text-neon-gradient {
+      background: linear-gradient(90deg, #ffffff 0%, #8be9ff 55%, var(--accent-glow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .admin-input {
+      width: 100%;
+      min-width: 0;
+      background: rgba(3, 5, 8, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 0.65rem;
+      padding: 0.625rem 0.85rem;
+      font-size: 0.875rem;
+      color: #f8fafc;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .admin-input:focus {
+      border-color: var(--accent-glow);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(3, 5, 8, 0.6);
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.25);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="grid-bg selection:bg-electric selection:text-white pb-16 sm:pb-0">
+  <!-- Glow ambiente suave -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-electric/15 blur-[130px]"></div>
+    <div class="absolute top-[45%] -left-24 h-[340px] w-[340px] rounded-full bg-neon/10 blur-[120px]"></div>
+    <div class="absolute bottom-0 right-0 h-[380px] w-[460px] rounded-full bg-electric/15 blur-[140px]"></div>
+  </div>
+
+  <!-- HEADER LIMPO (SEM COBRIR LOGO OU NOME NO CELULAR) -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-void/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#inicio" onclick="closeStandaloneDemo()" class="flex items-center gap-3 min-w-0 flex-1 group">
+        <span id="brandLogoHeaderBox" class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-electric to-neon font-display text-lg font-bold text-void shadow-lg shadow-electric/30">
+          N
+        </span>
+        <span id="brandNameHeader" class="font-display text-base sm:text-lg font-bold tracking-wider text-white truncate group-hover:text-neon transition-colors">
+          NEXUS WEB STUDIO
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#projetos" onclick="closeStandaloneDemo()" class="hover:text-neon transition-colors">Modelos</a>
+        <a href="#fluxo" onclick="closeStandaloneDemo()" class="hover:text-neon transition-colors">Como Funciona</a>
+        <a href="#pagamentos" onclick="closeStandaloneDemo()" class="hover:text-neon transition-colors">Pagamentos</a>
+        <a href="#servicos" onclick="closeStandaloneDemo()" class="hover:text-neon transition-colors">Serviços</a>
+        <a href="#contato" onclick="closeStandaloneDemo()" class="hover:text-neon transition-colors">Orçamento</a>
+      </nav>
+
+      <!-- Menu discreto de 3 pontinhos no canto + botão Solicitar Site apenas no desktop -->
+      <div class="flex items-center gap-2.5 shrink-0 relative">
+        <a
+          href="#contato"
+          onclick="closeStandaloneDemo()"
+          class="hidden sm:inline-flex btn-primary rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-white whitespace-nowrap"
+        >
+          Solicitar Site
+        </a>
+
+        <div class="relative" id="cornerMoreMenuWrap">
+          <button
+            type="button"
+            onclick="toggleCornerMenu(event)"
+            aria-label="Mais opções"
+            title="Mais opções"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-white transition-all cursor-pointer"
+          >
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="1.8" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="12" cy="19" r="1.8" />
+            </svg>
+          </button>
+
+          <div
+            id="cornerMoreDropdown"
+            class="hidden absolute right-0 mt-2 w-44 rounded-xl border border-white/15 bg-abyss/95 p-1.5 shadow-2xl backdrop-blur-xl z-50"
+          >
+            <a
+              href="#projetos"
+              onclick="closeStandaloneDemo(); closeCornerMenu();"
+              class="block rounded-lg px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10 md:hidden"
+            >
+              Ver Modelos
+            </a>
+            <a
+              href="#contato"
+              onclick="closeStandaloneDemo(); closeCornerMenu();"
+              class="block rounded-lg px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10 sm:hidden"
+            >
+              Solicitar Site
+            </a>
+            <button
+              type="button"
+              onclick="closeCornerMenu(); openAdminAuth();"
+              class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-neon cursor-pointer"
+            >
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>Admin</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PÁGINA INDEPENDENTE DE DEMONSTRAÇÃO COMPLETA (QUANDO ATIVA) -->
+  <section id="standaloneDemoView" class="hidden min-h-[82vh] py-6 sm:py-12">
+    <div id="standaloneDemoContainer" class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+      <!-- Renderizado dinamicamente pela demonstração selecionada -->
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PRINCIPAL DA AGÊNCIA -->
+  <main id="agencyMainContent">
+    <!-- 1. PÁGINA INICIAL — IMPACTO -->
+    <section id="inicio" class="relative pt-10 pb-16 sm:pt-16 sm:pb-28 lg:pt-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6 text-center lg:text-left min-w-0">
+            <div class="inline-flex items-center gap-2 rounded-full border border-neon/30 bg-navy/80 px-3.5 py-1.5 text-xs font-medium text-neon mb-6">
+              <span class="h-2 w-2 rounded-full bg-neon animate-pulse"></span>
+              Online 24 Horas • Pedidos Organizados Automaticamente
+            </div>
+
+            <h1 id="heroHeadline" class="font-display text-2xl sm:text-5xl xl:text-[3.35rem] font-bold leading-[1.12] tracking-tight text-white uppercase break-words">
+              CHEGA DE PERDER TEMPO RESPONDENDO MENSAGENS. <span class="text-neon-gradient">DEIXE SEU SITE TRABALHAR POR VOCÊ!</span>
+            </h1>
+
+            <p id="heroSubheadline" class="mt-5 sm:mt-6 text-sm sm:text-lg leading-relaxed text-slate-300 max-w-2xl mx-auto lg:mx-0">
+              Tenha seu próprio site profissional, receba pedidos organizados e ofereça aos seus clientes uma experiência de compra muito mais fácil.
+            </p>
+
+            <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
+              <a
+                href="#projetos"
+                class="btn-secondary w-full sm:w-auto rounded-xl px-5 sm:px-6 py-3.5 sm:py-4 text-xs sm:text-sm font-bold tracking-wider text-white uppercase text-center"
+              >
+                CONHECER NOSSOS PROJETOS
+              </a>
+              <button
+                type="button"
+                onclick="openWhatsApp('Olá! Vim pelo site e quero solicitar um orçamento para criar meu site profissional.')"
+                class="btn-primary w-full sm:w-auto rounded-xl px-5 sm:px-6 py-3.5 sm:py-4 text-xs sm:text-sm font-bold tracking-wider text-white uppercase cursor-pointer"
+              >
+                SOLICITAR MEU SITE
+              </button>
+            </div>
+
+            <div class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm text-slate-400">
+              <span class="flex items-center gap-2">
+                <svg class="h-4 w-4 text-neon shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Você só recebe e prepara/retira os pedidos
+              </span>
+              <span class="flex items-center gap-2">
+                <svg class="h-4 w-4 text-neon shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Pix, Cartão e Dinheiro integrados
+              </span>
+            </div>
+          </div>
+
+          <!-- Mockup Computador + Celular -->
+          <div class="lg:col-span-6 relative min-w-0">
+            <div class="relative mx-auto max-w-xl pt-2 sm:pt-4 pb-4 sm:pb-6">
+              <!-- Desktop Mockup -->
+              <div class="rounded-2xl border border-neon/25 bg-abyss shadow-2xl shadow-electric/20 overflow-hidden">
+                <div class="flex items-center justify-between gap-2 border-b border-white/10 bg-navy/95 px-3 sm:px-4 py-2.5">
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <div class="rounded-md bg-void/90 px-2.5 py-1 text-[10px] sm:text-[11px] text-slate-300 border border-white/10 truncate">
+                    brasaechapa.demo.br
+                  </div>
+                  <span class="inline-flex items-center gap-1 shrink-0 rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-emerald-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    ONLINE 24H
+                  </span>
+                </div>
+
+                <div class="bg-[#0d0907] p-3 sm:p-4">
+                  <div class="flex items-center justify-between gap-2 border-b border-amber-500/20 pb-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-void shadow">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M4 10a8 8 0 0 1 16 0H4zm0 3h16v2H4v-2zm1 4h14l-1.2 2.4a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1L5 17z"/>
+                        </svg>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="font-display text-xs sm:text-sm font-bold text-white tracking-wide truncate">BRASA &amp; CHAPA</p>
+                        <p class="text-[10px] text-amber-300 font-medium truncate">Hamburgueria Artesanal • Online 24h</p>
+                      </div>
+                    </div>
+                    <span class="hidden sm:inline-block shrink-0 rounded-md bg-amber-500/20 border border-amber-400/30 px-2 py-1 text-[10px] font-bold text-amber-300">
+                      PEDIDOS AO VIVO
+                    </span>
+                  </div>
+
+                  <div class="mt-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2 rounded-xl bg-white/[0.04] border border-white/10 p-2 sm:p-2.5">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <img
+                          src="https://plus.unsplash.com/premium_photo-1683619761468-b06992704398?fm=jpg&q=60&w=1000&auto=format&fit=crop"
+                          alt="Smash Duplo Cheddar"
+                          class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-lg object-cover border border-amber-400/25"
+                        />
+                        <div class="min-w-0">
+                          <p class="text-xs font-bold text-white truncate">Pedido #208 • 2x Smash Duplo</p>
+                          <p class="text-[10px] text-slate-400 truncate">Sem cebola • Retirada no balcão</p>
+                        </div>
+                      </div>
+                      <span class="shrink-0 rounded-md bg-emerald-500/15 px-2 py-1 text-[10px] font-bold text-emerald-300">R$ 58,00</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 rounded-xl bg-white/[0.04] border border-white/10 p-2 sm:p-2.5">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <img
+                          src="https://plus.unsplash.com/premium_photo-1675252369719-dd52bc69c3df?fm=jpg&q=60&w=1000&auto=format&fit=crop"
+                          alt="Combo Bacon Crocante"
+                          class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-lg object-cover border border-amber-400/25"
+                        />
+                        <div class="min-w-0">
+                          <p class="text-xs font-bold text-white truncate">Pedido #209 • 1x Combo Bacon</p>
+                          <p class="text-[10px] text-slate-400 truncate">Entrega • Pronto para enviar ao WhatsApp</p>
+                        </div>
+                      </div>
+                      <span class="shrink-0 rounded-md bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-300">R$ 36,90</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Celular: empilhado no mobile para não cortar, sobreposto no sm+ -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-2 sm:right-1 mx-auto sm:mx-0 w-44 sm:w-48 rounded-[1.9rem] border-2 border-neon/50 bg-void p-2 shadow-2xl shadow-black/90">
+                <div class="mx-auto mb-1.5 h-1 w-10 rounded-full bg-white/20"></div>
+                <div class="rounded-[1.4rem] bg-gradient-to-b from-navy to-abyss p-2.5 border border-white/10">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-neon">Checkout</span>
+                    <span class="text-[10px] font-bold text-white">R$ 94,90</span>
+                  </div>
+
+                  <p class="mt-2 text-[9px] font-semibold uppercase tracking-wider text-slate-300">Forma de Pagamento:</p>
+                  <div class="mt-1.5 space-y-1.5 text-[10px] font-semibold">
+                    <div class="flex items-center justify-between rounded-lg bg-teal-500/15 border border-teal-400/40 px-2 py-1 text-teal-200">
+                      <span>Pix Instantâneo</span>
+                      <span>✓</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded-lg bg-electric/15 border border-electric/40 px-2 py-1 text-sky-200">
+                      <span>Cartão Crédito/Déb</span>
+                      <span>✓</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded-lg bg-amber-500/15 border border-amber-400/40 px-2 py-1 text-amber-200">
+                      <span>Dinheiro</span>
+                      <span>✓</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-2.5 rounded-lg bg-neon/15 border border-neon/35 p-1.5 text-center">
+                    <p class="text-[9px] font-extrabold uppercase tracking-wide text-neon">
+                      Receba tudo na sua conta
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEÇÃO DE PORTFÓLIO — ESCOLHA O MODELO DO SEU PRÓXIMO SITE -->
+    <section id="projetos" class="py-16 sm:py-24 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-neon">Demonstrações Reais em Código</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white uppercase">
+            ESCOLHA O MODELO DO SEU PRÓXIMO SITE
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-slate-300">
+            Cada demonstração abaixo é um modelo fictício construído com identidade própria, produtos, categorias, carrinho funcional e pedido pelo WhatsApp. Clique em <strong>VISUALIZAR SITE COMPLETO</strong> para abrir a página interativa de cada nicho.
+          </p>
+        </div>
+
+        <div id="portfolioShowcaseGrid" class="mt-10 sm:mt-12 grid gap-6 sm:gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <!-- Renderizado via JS com prévias visuais fiéis de cada site -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEÇÃO — CHEGA DE RESPONDER MENSAGENS -->
+    <section id="fluxo" class="py-16 sm:py-24 border-t border-white/10 bg-navy/25">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:gap-12 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7 min-w-0">
+            <span class="inline-block rounded-full border border-neon/30 bg-electric/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-neon">
+              Operação Simples • Online 24 Horas
+            </span>
+            <h2 class="mt-4 font-display text-2xl sm:text-4xl font-bold text-white uppercase leading-tight">
+              SEU CLIENTE FAZ O PEDIDO. SEU SITE ORGANIZA TUDO.
+            </h2>
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
+              Chega de perder tempo perguntando o que o cliente deseja, anotando pedidos manualmente e respondendo dezenas de mensagens. Com um site próprio, seu cliente acessa, escolhe o produto, informa os dados e finaliza o pedido diretamente pelo sistema — e você só recebe os pedidos prontos para preparar ou retirar.
+            </p>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+              <div class="glass-card rounded-2xl p-5 min-w-0">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-electric text-sm font-bold text-white">1</div>
+                <h3 class="mt-3.5 font-display text-base font-bold text-white">Cliente acessa seu site.</h3>
+                <p class="mt-1 text-xs sm:text-sm text-slate-300">Disponível 24 horas no celular ou computador, sem depender de atendimento manual.</p>
+              </div>
+
+              <div class="glass-card rounded-2xl p-5 min-w-0">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-electric text-sm font-bold text-white">2</div>
+                <h3 class="mt-3.5 font-display text-base font-bold text-white">Escolhe os produtos ou serviços.</h3>
+                <p class="mt-1 text-xs sm:text-sm text-slate-300">Navega por categorias, tamanhos, complementos e variações com clareza.</p>
+              </div>
+
+              <div class="glass-card rounded-2xl p-5 min-w-0">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-electric text-sm font-bold text-white">3</div>
+                <h3 class="mt-3.5 font-display text-base font-bold text-white">Adiciona ao carrinho ou preenche o pedido.</h3>
+                <p class="mt-1 text-xs sm:text-sm text-slate-300">Seleciona entrega ou retirada, forma de pagamento e observações sem confusão.</p>
+              </div>
+
+              <div class="glass-card rounded-2xl p-5 min-w-0">
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-neon text-sm font-bold text-void">4</div>
+                <h3 class="mt-3.5 font-display text-base font-bold text-white">Finaliza e envia o pedido pelo WhatsApp com todas as informações organizadas.</h3>
+                <p class="mt-1 text-xs sm:text-sm text-slate-300">O pedido chega estruturado para você apenas preparar, separar ou retirar.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prévia do pedido organizado no WhatsApp -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="rounded-3xl border border-neon/30 bg-void p-4 sm:p-6 shadow-2xl shadow-electric/15">
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 font-bold">
+                    WA
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold text-white truncate">Pedido Pronto para Preparo</p>
+                    <p class="text-xs text-emerald-400 truncate">Online 24h • Resumo estruturado</p>
+                  </div>
+                </div>
+                <span class="shrink-0 rounded bg-neon/15 px-2.5 py-1 text-[11px] font-semibold text-neon">#PED-309</span>
+              </div>
+
+              <pre class="mt-4 whitespace-pre-wrap break-words rounded-2xl bg-abyss p-3.5 sm:p-4 font-sans text-xs sm:text-sm leading-relaxed text-slate-200 border border-white/10">*NOVO PEDIDO VIA SITE*
+Cliente: Rafael Mendes
+Modalidade: Retirada no balcão
+
+*ITENS:*
+• 1x Açaí 500ml + Morango &amp; Leite Ninho — R$ 26,00
+• 1x Smash Clássico — R$ 24,00
+
+*Total:* R$ 50,00
+*Pagamento:* Pix</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMAS DE PAGAMENTO: PIX, CARTÃO E DINHEIRO -->
+    <section id="pagamentos" class="py-16 sm:py-24 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-neon">Mais Agilidade no Caixa</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white uppercase">
+            PIX, CARTÃO E DINHEIRO PARA FACILITAR A SUA VIDA
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-slate-300">
+            Seu site já informa com clareza as formas de pagamento aceitas para eliminar dúvidas no atendimento e facilitar a sua vida e a do cliente na hora de fechar o pedido.
+          </p>
+        </div>
+
+        <div class="mt-10 sm:mt-12 grid gap-6 md:grid-cols-3">
+          <div class="glass-card rounded-2xl p-6 min-w-0">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 border border-teal-400/35 text-teal-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3l4.5 4.5L12 12 7.5 7.5 12 3z" />
+                  <path d="M12 12l4.5 4.5L12 21l-4.5-4.5L12 12z" />
+                  <path d="M3 12l4.5-4.5L12 12l-4.5 4.5L3 12z" />
+                  <path d="M12 12l4.5-4.5L21 12l-4.5 4.5L12 12z" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-300">Pagamento Instantâneo</span>
+                <h3 class="font-display text-xl font-bold text-white">PIX</h3>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-slate-300 leading-relaxed">
+              Facilita a sua vida com confirmação rápida e sem atrito. O cliente escolhe Pix no site e o pedido já vem identificado para facilitar a sua vida na conferência.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 min-w-0">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-electric/15 border border-electric/40 text-neon">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14" rx="2.5" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                  <line x1="6" y1="15" x2="11" y2="15" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-neon">Crédito e Débito</span>
+                <h3 class="font-display text-xl font-bold text-white">CARTÃO</h3>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-slate-300 leading-relaxed">
+              Deixa a compra mais prática para quem prefere parcelar ou passar cartão na entrega ou retirada, evitando perguntas repetitivas e facilitando a sua vida.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 min-w-0">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="M6 12h.01M18 12h.01" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Pagamento em Espécie</span>
+                <h3 class="font-display text-xl font-bold text-white">DINHEIRO</h3>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-slate-300 leading-relaxed">
+              Organiza o pagamento em dinheiro com clareza desde o pedido, reduzindo imprevistos e facilitando a sua vida na operação diária.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NOSSOS SERVIÇOS -->
+    <section id="servicos" class="py-16 sm:py-24 border-t border-white/10 bg-navy/20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-neon">Soluções Sob Medida</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white uppercase">
+            NOSSOS SERVIÇOS
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300">
+            Estruturas digitais modernas para hamburguerias, açaiterias, pizzarias, lojas de roupas, lojas de eletrônicos e delivery.
+          </p>
+        </div>
+
+        <div id="servicesGrid" class="mt-10 sm:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. POR QUE TER UM SITE? -->
+    <section id="beneficios" class="py-16 sm:py-24 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-neon">Vantagens Competitivas</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white uppercase">
+            POR QUE TER UM SITE?
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300">
+            Tenha um canal próprio que funciona 24 horas por dia, facilita a sua vida e melhora a experiência de quem compra com você.
+          </p>
+        </div>
+
+        <div id="benefitsGrid" class="mt-10 sm:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CHAMADA FINAL -->
+    <section class="py-16 sm:py-24 border-t border-white/10 bg-gradient-to-b from-navy/35 to-void">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+        <div class="rounded-3xl border border-neon/30 bg-abyss/90 p-6 sm:p-12 shadow-2xl shadow-electric/15">
+          <span class="inline-block rounded-full border border-neon/30 bg-electric/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-neon">
+            Seu Negócio Online 24h
+          </span>
+          <h2 class="mt-4 font-display text-2xl sm:text-5xl font-bold text-white uppercase">
+            SEU NEGÓCIO MERECE ESTAR NA INTERNET!
+          </h2>
+          <p class="mt-4 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto">
+            Não fique para trás. Tenha um site profissional e facilite a vida dos seus clientes.
+          </p>
+          <div class="mt-8">
+            <button
+              type="button"
+              onclick="openWhatsApp('Olá! Quero meu site profissional e vi a chamada SEU NEGÓCIO MERECE ESTAR NA INTERNET!')"
+              class="btn-primary inline-flex items-center justify-center rounded-xl px-7 sm:px-8 py-4 text-xs sm:text-base font-bold tracking-wider text-white uppercase cursor-pointer"
+            >
+              QUERO MEU SITE
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTATO & ORÇAMENTO RÁPIDO PARA WHATSAPP -->
+    <section id="contato" class="py-16 sm:py-24 border-t border-white/10">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-neon">Orçamento Direto</span>
+          <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white uppercase">
+            MONTE SEU BRIEFING E CHAME NO WHATSAPP
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300">
+            Preencha os campos abaixo para enviarmos sua solicitação de orçamento já organizada para o WhatsApp.
+          </p>
+        </div>
+
+        <form id="budgetForm" onsubmit="handleBudgetSubmit(event)" class="mt-10 glass-card rounded-3xl p-5 sm:p-8 space-y-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="clientName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                Seu Nome *
+              </label>
+              <input
+                id="clientName"
+                type="text"
+                required
+                placeholder="Ex.: Lucas Almeida"
+                class="admin-input"
+              />
+            </div>
+
+            <div>
+              <label for="businessType" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                Qual é o seu negócio? *
+              </label>
+              <input
+                id="businessType"
+                type="text"
+                required
+                placeholder="Ex.: Hamburgueria, Açaiteria, Loja de Roupas, Pizzaria, Eletrônicos..."
+                class="admin-input"
+              />
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="siteColor" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                Qual cor você quer no site? *
+              </label>
+              <input
+                id="siteColor"
+                type="text"
+                required
+                placeholder="Ex.: Roxo e neon, Preto e dourado, Azul e branco, Vermelho..."
+                class="admin-input"
+              />
+            </div>
+
+            <div>
+              <label for="clientGoal" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                O que você quer que o site faça? *
+              </label>
+              <input
+                id="clientGoal"
+                type="text"
+                required
+                placeholder="Ex.: Facilitar minha vida, receber pedidos prontos, retirar pedidos, 24h..."
+                class="admin-input"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="clientNotes" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+              Detalhes adicionais (opcional)
+            </label>
+            <textarea
+              id="clientNotes"
+              rows="3"
+              placeholder="Conte se aceita Pix, cartão e dinheiro, se tem entrega/retirada ou qual modelo você mais gostou..."
+              class="admin-input"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+            <p id="formFeedback" class="text-xs sm:text-sm text-neon font-medium"></p>
+            <button
+              type="submit"
+              class="btn-primary w-full sm:w-auto rounded-xl px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white cursor-pointer"
+            >
+              SOLICITAR ORÇAMENTO NO WHATSAPP
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-void py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="brandLogoFooterBox" class="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md bg-electric/20 border border-neon/30 font-display text-xs font-bold text-neon">
+          N
+        </span>
+        <span id="brandNameFooter" class="font-display font-bold text-white truncate">NEXUS WEB STUDIO</span>
+        <span class="truncate">• Criação de Sites e Soluções Digitais</span>
+      </div>
+      <div class="flex items-center gap-5 shrink-0">
+        <button type="button" onclick="openWhatsApp('Olá! Gostaria de solicitar um orçamento para criar um site.')" class="hover:text-neon transition-colors cursor-pointer">
+          WhatsApp
+        </button>
+        <a id="instagramFooterLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-neon transition-colors">
+          Instagram
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA INFERIOR MOBILE (SOLICITAR SITE E MODELOS) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-white/15 bg-void/95 px-3.5 py-2.5 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-md items-center gap-2.5">
+      <a
+        href="#projetos"
+        onclick="closeStandaloneDemo()"
+        class="btn-secondary flex-1 rounded-xl py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white"
+      >
+        Modelos
+      </a>
+      <a
+        href="#contato"
+        onclick="closeStandaloneDemo()"
+        class="btn-primary flex-1 rounded-xl py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white"
+      >
+        Solicitar Site
+      </a>
+    </div>
+  </div>
+
+  <!-- BOTÕES FLUTUANTES WHATSAPP & INSTAGRAM -->
+  <div class="fixed bottom-20 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3">
+    <a
+      id="floatingInstagramBtn"
+      href="https://instagram.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram"
+      title="Instagram"
+      class="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/20 bg-navy/95 text-white shadow-xl backdrop-blur-md hover:border-neon hover:text-neon transition-all"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+      </svg>
+    </a>
+
+    <button
+      type="button"
+      onclick="openWhatsApp('Olá! Vim pelo site e quero solicitar um orçamento.')"
+      aria-label="WhatsApp para Orçamento"
+      title="Solicitar Orçamento no WhatsApp"
+      class="flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-void shadow-2xl shadow-emerald-500/40 hover:scale-105 transition-transform cursor-pointer"
+    >
+      <svg class="h-6 w-6 sm:h-7 sm:w-7 fill-current" viewBox="0 0 24 24">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.78 14.08c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.19-4.94-4.38-.15-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.57-.36.76-.36.19 0 .38.01.55.01.18 0 .41-.07.64.49.24.58.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- MODAL PAINEL ADMINISTRATIVO -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-md">
+    <div class="custom-scroll max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-neon/30 bg-abyss p-5 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div class="min-w-0">
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white truncate">Painel Administrativo</h3>
+          <p class="text-xs text-slate-400">Edite logo e informações do site principal e de cada minisite de demonstração.</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="shrink-0 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">
+          Fechar
+        </button>
+      </div>
+
+      <div id="adminAuthBox" class="mt-6 space-y-4">
+        <p class="text-sm text-slate-300">Digite a senha de acesso para editar as configurações do site:</p>
+        <input id="adminPassInput" type="password" placeholder="Senha do administrador" class="admin-input" />
+        <p id="adminAuthError" class="text-xs text-rose-400"></p>
+        <button type="button" onclick="verifyAdminPass()" class="btn-primary rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white cursor-pointer">
+          Entrar no Painel
+        </button>
+      </div>
+
+      <div id="adminPanelWorkspace" class="hidden mt-5 space-y-6">
+        <!-- Abas do Painel Admin -->
+        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+          <button
+            type="button"
+            id="tabAgencyBtn"
+            onclick="switchAdminTab('agency')"
+            class="rounded-xl bg-electric px-4 py-2 text-xs font-bold uppercase tracking-wider text-white cursor-pointer"
+          >
+            Site Principal &amp; Logo
+          </button>
+          <button
+            type="button"
+            id="tabDemosBtn"
+            onclick="switchAdminTab('demos')"
+            class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-200 hover:border-neon/40 cursor-pointer"
+          >
+            Minisites (Logos, Nomes e Itens)
+          </button>
+        </div>
+
+        <!-- ABA 1: SITE PRINCIPAL & LOGO -->
+        <form id="adminSettingsForm" onsubmit="saveAdminSettings(event)" class="space-y-4">
+          <div class="rounded-2xl border border-white/10 bg-void/60 p-4 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-neon">
+              Logo ao Lado do Nome do Site Principal
+            </label>
+            <div class="flex flex-wrap items-center gap-4">
+              <div id="adminMainLogoPreview" class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neon/35 bg-navy font-display text-lg font-bold text-neon">
+                N
+              </div>
+              <div class="flex-1 min-w-[200px] space-y-2">
+                <input
+                  id="cfgBrandLogoFile"
+                  type="file"
+                  accept="image/*"
+                  onchange="handleImageUpload(event, (dataUrl) => { document.getElementById('cfgBrandLogoUrl').value = dataUrl; updateMainLogoPreview(dataUrl); })"
+                  class="block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-electric file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-electric/90 cursor-pointer"
+                />
+                <input
+                  id="cfgBrandLogoUrl"
+                  type="text"
+                  oninput="updateMainLogoPreview(this.value)"
+                  placeholder="Ou cole o link / base64 da logo principal..."
+                  class="admin-input"
+                />
+              </div>
+              <button
+                type="button"
+                onclick="document.getElementById('cfgBrandLogoUrl').value = ''; updateMainLogoPreview('');"
+                class="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+              >
+                Usar Inicial N
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Nome do Site Principal</label>
+            <input id="cfgBrandName" type="text" class="admin-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">WhatsApp (apenas DDD + número)</label>
+            <input id="cfgWhatsapp" type="text" class="admin-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Link do Instagram</label>
+            <input id="cfgInstagram" type="url" class="admin-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Subtítulo Principal</label>
+            <textarea id="cfgSubheadline" rows="2" class="admin-input" required></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="resetAdminSettings()" class="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 cursor-pointer">
+              Restaurar Tudo ao Padrão
+            </button>
+            <button type="submit" class="btn-primary rounded-xl px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white cursor-pointer">
+              Salvar Site Principal
+            </button>
+          </div>
+        </form>
+
+        <!-- ABA 2: EDITOR COMPLETO DE CADA MINISITE DE DEMONSTRAÇÃO -->
+        <form id="adminDemoEditorForm" onsubmit="saveCurrentDemoConfig(event)" class="hidden space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-neon mb-2">
+              Escolha o Minisite para Editar Tudo
+            </label>
+            <select id="adminDemoSelect" onchange="loadDemoIntoEditor(this.value)" class="admin-input">
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+
+          <!-- Logo do Minisite -->
+          <div class="rounded-2xl border border-white/10 bg-void/60 p-4 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-neon">
+              Logo do Minisite (Imagem do Computador ou Link)
+            </label>
+            <div class="flex flex-wrap items-center gap-4">
+              <div id="adminDemoLogoPreview" class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-navy text-white">
+                <!-- Preenchido via JS -->
+              </div>
+              <div class="flex-1 min-w-[200px] space-y-2">
+                <input
+                  id="demoCfgLogoFile"
+                  type="file"
+                  accept="image/*"
+                  onchange="handleImageUpload(event, (dataUrl) => { document.getElementById('demoCfgLogoUrl').value = dataUrl; updateDemoLogoPreview(document.getElementById('adminDemoSelect').value, dataUrl); })"
+                  class="block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-electric file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-electric/90 cursor-pointer"
+                />
+                <input
+                  id="demoCfgLogoUrl"
+                  type="text"
+                  oninput="updateDemoLogoPreview(document.getElementById('adminDemoSelect').value, this.value)"
+                  placeholder="Ou cole o link / base64 da logo do minisite..."
+                  class="admin-input"
+                />
+              </div>
+              <button
+                type="button"
+                onclick="document.getElementById('demoCfgLogoUrl').value = ''; updateDemoLogoPreview(document.getElementById('adminDemoSelect').value, '');"
+                class="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+              >
+                Usar Ícone Padrão
+              </button>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Nome do Minisite</label>
+              <input id="demoCfgBrandName" type="text" class="admin-input" required />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Tagline / Subtítulo Curto</label>
+              <input id="demoCfgTagline" type="text" class="admin-input" required />
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Título do Banner</label>
+              <input id="demoCfgHeroTitle" type="text" class="admin-input" required />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Imagem do Banner (URL ou Upload)</label>
+              <div class="space-y-2">
+                <input
+                  type="file"
+                  accept="image/*"
+                  onchange="handleImageUpload(event, (dataUrl) => { document.getElementById('demoCfgHeroImage').value = dataUrl; })"
+                  class="block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-white/15 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-white cursor-pointer"
+                />
+                <input id="demoCfgHeroImage" type="text" class="admin-input" required />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Descrição do Banner</label>
+            <input id="demoCfgHeroSubtitle" type="text" class="admin-input" required />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Categorias (separadas por vírgula — mantenha "Todos" se desejar)
+            </label>
+            <input id="demoCfgCategories" type="text" class="admin-input" required />
+          </div>
+
+          <!-- Editor de Produtos / Itens do Minisite -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-neon">
+                Produtos / Itens que Aparecem para o Cliente
+              </label>
+              <button
+                type="button"
+                onclick="addDemoProductRow()"
+                class="rounded-lg border border-neon/40 bg-neon/10 px-3 py-1.5 text-xs font-bold text-neon hover:bg-neon/20 cursor-pointer"
+              >
+                + Adicionar Item
+              </button>
+            </div>
+            <div id="demoProductsEditorList" class="space-y-3">
+              <!-- Linhas de produto geradas via JS -->
+            </div>
+          </div>
+
+          <p id="demoEditorFeedback" class="text-xs font-semibold text-emerald-400"></p>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button
+              type="button"
+              onclick="resetCurrentDemoToDefault()"
+              class="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+            >
+              Restaurar Este Minisite
+            </button>
+            <button type="submit" class="btn-primary rounded-xl px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white cursor-pointer">
+              Salvar Alterações do Minisite
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Realtime Database + Analytics) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+  <script>
+    const DEFAULT_SETTINGS = {
+      brandName: 'NEXUS WEB STUDIO',
+      brandLogoUrl: '',
+      whatsappNumber: '5587999999999',
+      instagramUrl: 'https://instagram.com',
+      subheadline:
+        'Tenha seu próprio site profissional, receba pedidos organizados e ofereça aos seus clientes uma experiência de compra muito mais fácil.',
+    };
+
+    const STORAGE_KEY = 'nexus_web_studio_config_v5';
+    const DEMOS_STORAGE_KEY = 'nexus_web_studio_demos_v5';
+
+    const INITIAL_DEMOS_DATA = [
+      {
+        id: 'hamburgueria',
+        hash: '#demo-hamburgueria',
+        nicheLabel: '1. HAMBURGUERIA',
+        brandName: 'BRASA & CHAPA',
+        logoUrl: '',
+        tagline: 'Smash Burgers na Chapa Quente • Online 24h',
+        heroTitle: 'A MELHOR HAMBURGUERIA ARTESANAL DIRETO NO SEU PEDIDO',
+        heroSubtitle: 'Pão brioche selado na manteiga, blend bovino 160g e cheddar cremoso.',
+        heroImage: 'https://plus.unsplash.com/premium_photo-1683619761468-b06992704398?fm=jpg&q=60&w=1600&auto=format&fit=crop',
+        theme: {
+          shellBg: 'bg-[#120b07]',
+          cardBg: 'bg-[#1c110b]',
+          border: 'border-amber-500/30',
+          accentBg: 'bg-amber-500',
+          accentText: 'text-amber-400',
+          buttonClass: 'bg-amber-500 hover:bg-amber-400 text-[#120b07]',
+          badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+        },
+        categories: ['Todos', 'Clássicos', 'Especiais', 'Combos'],
+        products: [
+          {
+            id: 'hb-1',
+            name: 'Smash Clássico da Casa',
+            category: 'Clássicos',
+            price: 24.9,
+            desc: 'Pão brioche, burger 160g, cheddar fatiado e molho especial.',
+            image: 'https://plus.unsplash.com/premium_photo-1683619761468-b06992704398?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'hb-2',
+            name: 'Duplo Bacon Defumado',
+            category: 'Especiais',
+            price: 33.9,
+            desc: 'Dois burgers smash, bacon crocante, queijo prato e cebola caramelizada.',
+            image: 'https://plus.unsplash.com/premium_photo-1675252369719-dd52bc69c3df?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'hb-3',
+            name: 'Combo Casal Brasa',
+            category: 'Combos',
+            price: 59.9,
+            desc: '2 burgers artesanais + porção de batata rústica + 2 bebidas.',
+            image: 'https://plus.unsplash.com/premium_photo-1683619761468-b06992704398?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+        ],
+      },
+      {
+        id: 'acaiteria',
+        hash: '#demo-acaiteria',
+        nicheLabel: '2. AÇAITERIA',
+        brandName: 'ROXO PURO AÇAÍ',
+        logoUrl: '',
+        tagline: 'Açaí Cremoso na Tigela e no Copo • Complementos à Vontade',
+        heroTitle: 'AÇAÍ GELADINHO E CREMOSO DO JEITO QUE VOCÊ MONTA',
+        heroSubtitle: 'Escolha o tamanho ideal e adicione complementos frescos com cálculo automático.',
+        heroImage: 'https://images.unsplash.com/photo-1654923064926-be7e64267a31?fm=jpg&q=60&w=1600&auto=format&fit=crop',
+        theme: {
+          shellBg: 'bg-[#140724]',
+          cardBg: 'bg-[#210c3a]',
+          border: 'border-fuchsia-400/35',
+          accentBg: 'bg-fuchsia-500',
+          accentText: 'text-fuchsia-300',
+          buttonClass: 'bg-fuchsia-500 hover:bg-fuchsia-400 text-white',
+          badgeClass: 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/35',
+        },
+        categories: ['Todos', 'Copos 300ml', 'Copos 500ml', 'Barcas & Combos'],
+        addons: [
+          { name: 'Leite Ninho', price: 3.5 },
+          { name: 'Morango Fresco', price: 4.0 },
+          { name: 'Granola Crocante', price: 2.5 },
+          { name: 'Paçoca Moída', price: 2.5 },
+        ],
+        products: [
+          {
+            id: 'ac-1',
+            name: 'Açaí Tradicional 300ml',
+            category: 'Copos 300ml',
+            price: 16.0,
+            desc: 'Açaí batido na hora com banana fatiada e leite condensado.',
+            image: 'https://images.unsplash.com/photo-1654923064926-be7e64267a31?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'ac-2',
+            name: 'Açaí Supremo 500ml',
+            category: 'Copos 500ml',
+            price: 24.0,
+            desc: 'Copo 500ml cremoso com morango, kiwi e calda de chocolate.',
+            image: 'https://images.unsplash.com/photo-1654923064926-be7e64267a31?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'ac-3',
+            name: 'Barca Roxo Puro (1kg)',
+            category: 'Barcas & Combos',
+            price: 49.0,
+            desc: 'Ideal para compartilhar com até 6 adicionais inclusos.',
+            image: 'https://images.unsplash.com/photo-1654923064926-be7e64267a31?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+        ],
+      },
+      {
+        id: 'roupas',
+        hash: '#demo-roupas',
+        nicheLabel: '3. LOJA DE ROUPAS',
+        brandName: 'KAIROS STREETWEAR',
+        logoUrl: '',
+        tagline: 'Drop Urbano & Moda Contemporânea • Tamanhos P ao GG',
+        heroTitle: 'COLEÇÃO NOVA COM ESTILO URBANO E CONFORTO DIÁRIO',
+        heroSubtitle: 'Malha pesada, caimento estruturado e envio rápido do pedido no WhatsApp.',
+        heroImage: 'https://plus.unsplash.com/premium_photo-1673826949034-18367fc03955?fm=jpg&q=60&w=1600&auto=format&fit=crop',
+        theme: {
+          shellBg: 'bg-[#0b0d12]',
+          cardBg: 'bg-[#141822]',
+          border: 'border-indigo-400/30',
+          accentBg: 'bg-indigo-500',
+          accentText: 'text-indigo-300',
+          buttonClass: 'bg-indigo-500 hover:bg-indigo-400 text-white',
+          badgeClass: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/35',
+        },
+        categories: ['Todos', 'Camisetas', 'Jaquetas', 'Calças'],
+        sizes: ['P', 'M', 'G', 'GG'],
+        products: [
+          {
+            id: 'rp-1',
+            name: 'Camiseta Oversized Heavy',
+            category: 'Camisetas',
+            price: 89.9,
+            desc: 'Algodão 100% fio 24.1 encorpado com gola canelada 2,5cm.',
+            image: 'https://plus.unsplash.com/premium_photo-1673826949034-18367fc03955?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'rp-2',
+            name: 'Jaqueta Corta-Vento Urban',
+            category: 'Jaquetas',
+            price: 169.9,
+            desc: 'Tecido leve resistente ao vento com zíper frontal e bolsos laterais.',
+            image: 'https://plus.unsplash.com/premium_photo-1673826949034-18367fc03955?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'rp-3',
+            name: 'Calça Cargo Ripstop',
+            category: 'Calças',
+            price: 149.9,
+            desc: 'Modelagem ampla com bolsos utilitários e ajuste na barra.',
+            image: 'https://plus.unsplash.com/premium_photo-1673826949034-18367fc03955?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+        ],
+      },
+      {
+        id: 'pizzaria',
+        hash: '#demo-pizzaria',
+        nicheLabel: '4. PIZZARIA',
+        brandName: 'FORNO DA PRAÇA',
+        logoUrl: '',
+        tagline: 'Massa de Fermentação Natural • Tradicionais, Especiais e Doces',
+        heroTitle: 'PIZZAS ASSADAS NO PONTO COM INGREDIENTES SELECIONADOS',
+        heroSubtitle: 'Monte seu pedido por categoria, escolha o tamanho e receba confirmação rápida.',
+        heroImage: 'https://plus.unsplash.com/premium_photo-1673439304183-8840bd0dc1bf?fm=jpg&q=60&w=1600&auto=format&fit=crop',
+        theme: {
+          shellBg: 'bg-[#140808]',
+          cardBg: 'bg-[#220e0e]',
+          border: 'border-rose-500/30',
+          accentBg: 'bg-rose-500',
+          accentText: 'text-rose-300',
+          buttonClass: 'bg-rose-500 hover:bg-rose-400 text-white',
+          badgeClass: 'bg-rose-500/20 text-rose-200 border-rose-400/35',
+        },
+        categories: ['Todos', 'Tradicionais', 'Especiais', 'Doces'],
+        pizzaSizes: [
+          { label: 'Média (6 fatias)', multiplier: 1 },
+          { label: 'Grande (8 fatias)', multiplier: 1.25 },
+          { label: 'Família (12 fatias)', multiplier: 1.55 },
+        ],
+        products: [
+          {
+            id: 'pz-1',
+            name: 'Calabresa Acebolada',
+            category: 'Tradicionais',
+            price: 44.0,
+            desc: 'Molho de tomate artesanal, mussarela, calabresa fatiada e orégano.',
+            image: 'https://plus.unsplash.com/premium_photo-1673439304183-8840bd0dc1bf?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'pz-2',
+            name: 'Quatro Queijos & Gorgonzola',
+            category: 'Especiais',
+            price: 52.0,
+            desc: 'Mussarela, catupiry original, provolone e gorgonzola gratinada.',
+            image: 'https://plus.unsplash.com/premium_photo-1673439304183-8840bd0dc1bf?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'pz-3',
+            name: 'Chocolate ao Leite com Morango',
+            category: 'Doces',
+            price: 48.0,
+            desc: 'Cobertura cremosa de chocolate ao leite com morangos selecionados.',
+            image: 'https://plus.unsplash.com/premium_photo-1673439304183-8840bd0dc1bf?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+        ],
+      },
+      {
+        id: 'eletronicos',
+        hash: '#demo-eletronicos',
+        nicheLabel: '5. LOJA DE ELETRÔNICOS',
+        brandName: 'VOLT TECH',
+        logoUrl: '',
+        tagline: 'Smartphones, Áudio, Notebooks e Acessórios Originais',
+        heroTitle: 'TECNOLOGIA DE ALTA PERFORMANCE COM COMPRA DIRETA',
+        heroSubtitle: 'Vitrine organizada por categoria com especificações claras e carrinho rápido.',
+        heroImage: 'https://images.unsplash.com/photo-1552939262-125eef3f2ddb?fm=jpg&q=60&w=1600&auto=format&fit=crop',
+        theme: {
+          shellBg: 'bg-[#050a14]',
+          cardBg: 'bg-[#0b1528]',
+          border: 'border-cyan-400/35',
+          accentBg: 'bg-cyan-400',
+          accentText: 'text-cyan-300',
+          buttonClass: 'bg-cyan-400 hover:bg-cyan-300 text-void',
+          badgeClass: 'bg-cyan-400/15 text-cyan-200 border-cyan-400/35',
+        },
+        categories: ['Todos', 'Celulares', 'Fones', 'Computadores', 'Acessórios'],
+        products: [
+          {
+            id: 'el-1',
+            name: 'Smartphone Pro 256GB 5G',
+            category: 'Celulares',
+            price: 2499.0,
+            desc: 'Tela AMOLED 120Hz, 8GB RAM, 256GB armazenamento e câmera dupla.',
+            image: 'https://images.unsplash.com/photo-1493200754321-b1d3cbc969a8?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'el-2',
+            name: 'Headphone Wireless Studio ANC',
+            category: 'Fones',
+            price: 349.0,
+            desc: 'Cancelamento ativo de ruído, até 35h de bateria e almofadas macias.',
+            image: 'https://plus.unsplash.com/premium_photo-1679513691474-73102089c117?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'el-3',
+            name: 'Notebook Ultrafino 16GB SSD',
+            category: 'Computadores',
+            price: 3290.0,
+            desc: 'Processador octa-core, 16GB RAM, SSD NVMe 512GB e tela Full HD.',
+            image: 'https://images.unsplash.com/photo-1552939262-125eef3f2ddb?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+          {
+            id: 'el-4',
+            name: 'Carregador Turbo GaN 65W + Cabo',
+            category: 'Acessórios',
+            price: 119.0,
+            desc: 'Carregamento rápido e seguro para celulares, tablets e notebooks.',
+            image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?fm=jpg&q=60&w=1000&auto=format&fit=crop',
+          },
+        ],
+      },
+    ];
+
+    const SERVICES_DATA = [
+      { title: 'Cardápios Digitais', desc: 'Cardápios rápidos no celular com fotos, categorias e pedidos prontos no WhatsApp.' },
+      { title: 'Lojas Virtuais', desc: 'Vitrine de produtos com carrinho, variações e fechamento direto.' },
+      { title: 'Sites para Delivery', desc: 'Fluxo de entrega e retirada estruturado para operar 24 horas.' },
+      { title: 'Páginas de Vendas', desc: 'Estrutura focada em apresentar seu negócio e converter visitantes em clientes.' },
+      { title: 'Catálogos de Produtos', desc: 'Apresentação organizada de itens, tamanhos, adicionais e preços.' },
+      { title: 'Sites Sob Medida', desc: 'Identidade visual alinhada ao seu segmento e ao jeito do seu negócio.' },
+    ];
+
+    const BENEFITS_DATA = [
+      { title: 'Mais profissionalismo para sua empresa', desc: 'Transmita confiança com um endereço e visual próprios.' },
+      { title: 'Seus produtos disponíveis 24 horas', desc: 'Seu site recebe pedidos mesmo fora do horário comercial.' },
+      { title: 'Pedidos mais organizados', desc: 'Chega de anotar mensagens soltas ou perguntar tudo de novo.' },
+      { title: 'Facilidade para seus clientes comprarem', desc: 'Escolha simples de itens, quantidades e formas de pagamento.' },
+      { title: 'Mais praticidade no atendimento', desc: 'Você só recebe os pedidos prontos para preparar ou retirar.' },
+      { title: 'Divulgação do seu negócio na internet', desc: 'Compartilhe o link do seu site no Instagram, WhatsApp e anúncios.' },
+    ];
+
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadDemosData() {
+      try {
+        const raw = localStorage.getItem(DEMOS_STORAGE_KEY);
+        if (!raw) return deepClone(INITIAL_DEMOS_DATA);
+        const parsed = JSON.parse(raw);
+        return INITIAL_DEMOS_DATA.map((def) => {
+          const saved = Array.isArray(parsed) ? parsed.find((item) => item.id === def.id) : null;
+          return saved
+            ? {
+                ...def,
+                ...saved,
+                theme: def.theme,
+                categories: Array.isArray(saved.categories) && saved.categories.length ? saved.categories : def.categories,
+                products: Array.isArray(saved.products) && saved.products.length ? saved.products : def.products,
+              }
+            : deepClone(def);
+        });
+      } catch {
+        return deepClone(INITIAL_DEMOS_DATA);
+      }
+    }
+
+    function saveDemosData(data) {
+      localStorage.setItem(DEMOS_STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let DEMOS_DATA = loadDemosData();
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCAKd4zilpbKlC0vna9oNyjm7LZslnaPRs",
+      authDomain: "nexusweb-d6bc4.firebaseapp.com",
+      databaseURL: "https://nexusweb-d6bc4-default-rtdb.firebaseio.com",
+      projectId: "nexusweb-d6bc4",
+      storageBucket: "nexusweb-d6bc4.firebasestorage.app",
+      messagingSenderId: "141977232209",
+      appId: "1:141977232209:web:61e8acbf2198cb925a6970",
+      measurementId: "G-V8NHEHF8EE"
+    };
+
+    const FIREBASE_DB_PATH = "nexus_web_studio_live_v1";
+    let firebaseDbRef = null;
+    let isApplyingRemoteFirebase = false;
+
+    function isFirebaseConfigured() {
+      return Boolean(FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.trim());
+    }
+
+    function initFirebaseSync() {
+      if (!isFirebaseConfigured() || !window.firebase) return;
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        if (typeof firebase.analytics === "function" && window.location.protocol.startsWith("http")) {
+          try {
+            firebase.analytics();
+          } catch {}
+        }
+        firebaseDbRef = firebase.database().ref(FIREBASE_DB_PATH);
+
+        firebaseDbRef.on("value", (snapshot) => {
+          const remote = snapshot.val();
+          if (!remote) return;
+
+          isApplyingRemoteFirebase = true;
+          try {
+            if (remote.settings) {
+              const merged = { ...DEFAULT_SETTINGS, ...remote.settings };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+              applySettings();
+            }
+
+            if (Array.isArray(remote.demos) && remote.demos.length > 0) {
+              localStorage.setItem(DEMOS_STORAGE_KEY, JSON.stringify(remote.demos));
+              DEMOS_DATA = loadDemosData();
+              renderPortfolioShowcase();
+              if (demoState.activeDemoId) {
+                renderStandaloneDemo();
+              }
+            }
+          } finally {
+            isApplyingRemoteFirebase = false;
+          }
+        });
+      } catch (err) {
+        console.warn("Firebase indisponível no momento, usando armazenamento local:", err);
+      }
+    }
+
+    function pushStateToFirebase() {
+      if (!isFirebaseConfigured() || !window.firebase) return;
+      if (!firebaseDbRef) {
+        initFirebaseSync();
+      }
+      if (!firebaseDbRef || isApplyingRemoteFirebase) return;
+      try {
+        firebaseDbRef.set({
+          settings: loadSettings(),
+          demos: DEMOS_DATA,
+          updatedAt: Date.now()
+        }).then(() => {
+          console.log("Sincronizado com Firebase com sucesso.");
+        }).catch((err) => {
+          console.error("Erro de permissão ou rede ao salvar no Firebase:", err);
+          alert("Atenção: Não foi possível sincronizar com o Firebase. Verifique se o Realtime Database está criado e com regras de leitura/escrita liberadas.");
+        });
+      } catch (err) {
+        console.warn("Erro ao enviar dados para o Firebase:", err);
+      }
+    }
+
+
+    const demoState = {
+      activeDemoId: null,
+      categoryByDemo: {
+        hamburgueria: 'Todos',
+        acaiteria: 'Todos',
+        roupas: 'Todos',
+        pizzaria: 'Todos',
+        eletronicos: 'Todos',
+      },
+      selectedSizeByDemo: {
+        roupas: 'M',
+        pizzaria: 'Grande (8 fatias)',
+      },
+      selectedAddons: {
+        acaiteria: [],
+      },
+      cartByDemo: {
+        hamburgueria: [],
+        acaiteria: [],
+        roupas: [],
+        pizzaria: [],
+        eletronicos: [],
+      },
+    };
+
+    function formatBRL(value) {
+      const num = Number(value) || 0;
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function getDefaultLogoSvg(demoId, sizeClass = 'h-6 w-6') {
+      const icons = {
+        hamburgueria: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10a8 8 0 0 1 16 0H4zm0 3h16v2H4v-2zm1 4h14l-1.2 2.4a2 2 0 0 1-1.8 1.1H8a2 2 0 0 1-1.8-1.1L5 17z"/></svg>`,
+        acaiteria: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 10h10l-1.5 9a2 2 0 0 1-2 1.7h-3a2 2 0 0 1-2-1.7L7 10z"/><path d="M9 10c0-3 1.5-5 3-6 1.5 1 3 3 3 6"/></svg>`,
+        roupas: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 4l3 2h6l3-2 3 4-2.5 3L17 10v10H7V10L5.5 11 3 8l3-4z"/></svg>`,
+        pizzaria: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3L3.5 19.5a2 2 0 0 0 1.8 2.9h13.4a2 2 0 0 0 1.8-2.9L12 3z"/><circle cx="12" cy="14" r="1.4" fill="currentColor"/><circle cx="9.5" cy="17.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="17.5" r="1.2" fill="currentColor"/></svg>`,
+        eletronicos: `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`,
+      };
+      return icons[demoId] || icons.eletronicos;
+    }
+
+    function renderDemoLogoHtml(demo, customLogoUrl, boxClass, svgSizeClass) {
+      const logoSrc = customLogoUrl !== undefined ? customLogoUrl : demo.logoUrl;
+      if (logoSrc && logoSrc.trim()) {
+        return `<div class="${boxClass} overflow-hidden"><img src="${logoSrc.trim()}" alt="${demo.brandName}" class="h-full w-full object-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80'" /></div>`;
+      }
+      return `<div class="${boxClass} ${demo.theme.accentBg} text-void shadow">${getDefaultLogoSvg(demo.id, svgSizeClass)}</div>`;
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_SETTINGS };
+        return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function renderBrandLogoBox(el, logoUrl, fallbackLetter) {
+      if (logoUrl && logoUrl.trim()) {
+        el.innerHTML = `<img src="${logoUrl.trim()}" alt="Logo" class="h-full w-full object-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80'" />`;
+      } else {
+        el.textContent = (fallbackLetter || 'N').charAt(0).toUpperCase();
+      }
+    }
+
+    function applySettings() {
+      const cfg = loadSettings();
+      document.getElementById('brandNameHeader').textContent = cfg.brandName;
+      document.getElementById('brandNameFooter').textContent = cfg.brandName;
+      document.getElementById('heroSubheadline').textContent = cfg.subheadline;
+      document.getElementById('instagramFooterLink').href = cfg.instagramUrl;
+      document.getElementById('floatingInstagramBtn').href = cfg.instagramUrl;
+      renderBrandLogoBox(document.getElementById('brandLogoHeaderBox'), cfg.brandLogoUrl, cfg.brandName);
+      renderBrandLogoBox(document.getElementById('brandLogoFooterBox'), cfg.brandLogoUrl, cfg.brandName);
+    }
+
+    function openWhatsApp(message) {
+      const cfg = loadSettings();
+      const digits = (cfg.whatsappNumber || DEFAULT_SETTINGS.whatsappNumber).replace(/\D/g, '');
+      const url = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderPortfolioShowcase() {
+      const grid = document.getElementById('portfolioShowcaseGrid');
+      grid.innerHTML = DEMOS_DATA.map((demo) => {
+        const previewItems = demo.products.slice(0, 2);
+        return `
+          <article class="rounded-3xl border ${demo.theme.border} ${demo.theme.shellBg} p-4 sm:p-5 flex flex-col justify-between shadow-xl min-w-0">
+            <div class="min-w-0">
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-black/40 border border-white/10 px-3 py-2 mb-3.5">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="h-2 w-2 rounded-full bg-rose-400/80"></span>
+                  <span class="h-2 w-2 rounded-full bg-amber-300/80"></span>
+                  <span class="h-2 w-2 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="text-[10px] font-mono text-slate-300 truncate">${demo.hash}</span>
+                <span class="shrink-0 rounded border ${demo.theme.badgeClass} px-2 py-0.5 text-[10px] font-bold">${demo.nicheLabel}</span>
+              </div>
+
+              <div class="flex items-center gap-2.5 mb-3 min-w-0">
+                ${renderDemoLogoHtml(demo, demo.logoUrl, 'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', 'h-5 w-5')}
+                <div class="min-w-0">
+                  <h3 class="font-display text-sm font-bold text-white truncate">${demo.brandName}</h3>
+                  <p class="text-[11px] text-slate-300 truncate">${demo.tagline}</p>
+                </div>
+              </div>
+
+              <div class="relative h-36 rounded-2xl overflow-hidden border border-white/10 mb-3.5">
+                <img src="${demo.heroImage}" alt="${demo.brandName}" class="h-full w-full object-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3 flex flex-col justify-end">
+                  <p class="font-display text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">${demo.heroTitle}</p>
+                </div>
+              </div>
+
+              <div class="space-y-2 mb-4">
+                ${previewItems
+                  .map(
+                    (item) => `
+                  <div class="flex items-center justify-between gap-2 rounded-xl ${demo.theme.cardBg} border border-white/10 px-3 py-2 min-w-0">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <img src="${item.image}" alt="${item.name}" class="h-9 w-9 rounded-lg object-cover shrink-0" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80'" />
+                      <div class="min-w-0">
+                        <p class="text-xs font-semibold text-white truncate">${item.name}</p>
+                        <p class="text-[10px] text-slate-400 truncate">${item.category}</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-bold ${demo.theme.accentText} shrink-0">${formatBRL(item.price)}</span>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="openStandaloneDemo('${demo.id}')"
+              class="w-full rounded-xl ${demo.theme.buttonClass} py-3 text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer"
+            >
+              VISUALIZAR SITE COMPLETO
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openStandaloneDemo(demoId, updateHash = true) {
+      const demo = DEMOS_DATA.find((d) => d.id === demoId);
+      if (!demo) return;
+
+      demoState.activeDemoId = demoId;
+      document.getElementById('agencyMainContent').classList.add('hidden');
+      document.getElementById('standaloneDemoView').classList.remove('hidden');
+
+      if (updateHash && window.location.hash !== demo.hash) {
+        history.pushState(null, '', demo.hash);
+      }
+
+      renderStandaloneDemo();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeStandaloneDemo(updateHash = true) {
+      demoState.activeDemoId = null;
+      document.getElementById('standaloneDemoView').classList.add('hidden');
+      document.getElementById('agencyMainContent').classList.remove('hidden');
+
+      if (updateHash && window.location.hash.startsWith('#demo-')) {
+        history.pushState(null, '', '#projetos');
+      }
+    }
+
+    function setDemoCategory(demoId, category) {
+      demoState.categoryByDemo[demoId] = category;
+      renderStandaloneDemo();
+    }
+
+    function setDemoSize(demoId, size) {
+      demoState.selectedSizeByDemo[demoId] = size;
+      renderStandaloneDemo();
+    }
+
+    function toggleAddon(addonName) {
+      const current = demoState.selectedAddons.acaiteria;
+      if (current.includes(addonName)) {
+        demoState.selectedAddons.acaiteria = current.filter((item) => item !== addonName);
+      } else {
+        demoState.selectedAddons.acaiteria = [...current, addonName];
+      }
+      renderStandaloneDemo();
+    }
+
+    function addToDemoCart(demoId, productId) {
+      const demo = DEMOS_DATA.find((d) => d.id === demoId);
+      if (!demo) return;
+      const product = demo.products.find((p) => p.id === productId);
+      if (!product) return;
+
+      let unitPrice = Number(product.price) || 0;
+      let details = [];
+
+      if (demoId === 'roupas') {
+        const size = demoState.selectedSizeByDemo.roupas || 'M';
+        details.push(`Tam: ${size}`);
+      }
+
+      if (demoId === 'pizzaria') {
+        const sizeObj = (demo.pizzaSizes || []).find((s) => s.label === demoState.selectedSizeByDemo.pizzaria) || {
+          label: 'Grande (8 fatias)',
+          multiplier: 1.25,
+        };
+        unitPrice = Number((unitPrice * sizeObj.multiplier).toFixed(2));
+        details.push(sizeObj.label);
+      }
+
+      if (demoId === 'acaiteria') {
+        const chosenAddons = demoState.selectedAddons.acaiteria || [];
+        const addonObjects = (demo.addons || []).filter((a) => chosenAddons.includes(a.name));
+        const addonsTotal = addonObjects.reduce((acc, a) => acc + a.price, 0);
+        unitPrice = Number((unitPrice + addonsTotal).toFixed(2));
+        if (addonObjects.length > 0) {
+          details.push(`Adicionais: ${addonObjects.map((a) => a.name).join(', ')}`);
+        }
+      }
+
+      const detailText = details.length ? ` (${details.join(' • ')})` : '';
+      const cart = demoState.cartByDemo[demoId];
+      const existing = cart.find((item) => item.name === product.name && item.detailText === detailText);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: `${product.id}-${Date.now()}`,
+          name: product.name,
+          detailText,
+          unitPrice,
+          qty: 1,
+        });
+      }
+
+      renderStandaloneDemo();
+    }
+
+    function changeCartQty(demoId, itemId, delta) {
+      const cart = demoState.cartByDemo[demoId];
+      const idx = cart.findIndex((item) => item.id === itemId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderStandaloneDemo();
+    }
+
+    function sendDemoCartToWhatsApp(demoId) {
+      const demo = DEMOS_DATA.find((d) => d.id === demoId);
+      const cart = demoState.cartByDemo[demoId] || [];
+      if (!demo || cart.length === 0) return;
+
+      const total = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+      const lines = cart.map(
+        (item) => `• ${item.qty}x ${item.name}${item.detailText} — ${formatBRL(item.unitPrice * item.qty)}`
+      );
+
+      const message = [
+        `*DEMONSTRAÇÃO — ${demo.brandName}*`,
+        'Pedido simulado no site:',
+        ...lines,
+        `*Total:* ${formatBRL(total)}`,
+      ].join('\\n');
+
+      openWhatsApp(message);
+    }
+
+    function renderStandaloneDemo() {
+      const demo = DEMOS_DATA.find((d) => d.id === demoState.activeDemoId);
+      if (!demo) return;
+
+      const categories = demo.categories && demo.categories.length ? demo.categories : ['Todos'];
+      const activeCat = categories.includes(demoState.categoryByDemo[demo.id])
+        ? demoState.categoryByDemo[demo.id]
+        : categories[0];
+
+      const filteredProducts =
+        activeCat === 'Todos'
+          ? demo.products
+          : demo.products.filter((p) => p.category.toLowerCase() === activeCat.toLowerCase());
+
+      const cart = demoState.cartByDemo[demo.id] || [];
+      const cartTotal = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+
+      let extraControlsHtml = '';
+      if (demo.id === 'acaiteria') {
+        const selected = demoState.selectedAddons.acaiteria || [];
+        extraControlsHtml = `
+          <div class="rounded-2xl ${demo.theme.cardBg} border ${demo.theme.border} p-4 mb-6">
+            <p class="text-xs font-bold uppercase tracking-wider ${demo.theme.accentText} mb-2.5">
+              Adicionais e Complementos (aplicados ao adicionar ao carrinho):
+            </p>
+            <div class="flex flex-wrap gap-2">
+              ${demo.addons
+                .map((addon) => {
+                  const checked = selected.includes(addon.name);
+                  return `
+                    <button
+                      type="button"
+                      onclick="toggleAddon('${addon.name}')"
+                      class="rounded-xl px-3 py-1.5 text-xs font-semibold border transition-all cursor-pointer ${
+                        checked
+                          ? `${demo.theme.buttonClass} border-transparent`
+                          : 'bg-black/30 text-slate-200 border-white/15 hover:border-white/40'
+                      }"
+                    >
+                      ${checked ? '✓ ' : '+ '}${addon.name} (+${formatBRL(addon.price)})
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (demo.id === 'roupas') {
+        const currentSize = demoState.selectedSizeByDemo.roupas || 'M';
+        extraControlsHtml = `
+          <div class="rounded-2xl ${demo.theme.cardBg} border ${demo.theme.border} p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-bold uppercase tracking-wider ${demo.theme.accentText}">Selecione o Tamanho:</span>
+            <div class="flex gap-2">
+              ${demo.sizes
+                .map(
+                  (sz) => `
+                <button
+                  type="button"
+                  onclick="setDemoSize('roupas', '${sz}')"
+                  class="h-9 w-11 rounded-lg text-xs font-bold border cursor-pointer ${
+                    currentSize === sz ? `${demo.theme.buttonClass} border-transparent` : 'bg-black/30 text-slate-200 border-white/15'
+                  }"
+                >
+                  ${sz}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (demo.id === 'pizzaria') {
+        const currentPizzaSize = demoState.selectedSizeByDemo.pizzaria || 'Grande (8 fatias)';
+        extraControlsHtml = `
+          <div class="rounded-2xl ${demo.theme.cardBg} border ${demo.theme.border} p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-bold uppercase tracking-wider ${demo.theme.accentText}">Tamanho da Pizza:</span>
+            <div class="flex flex-wrap gap-2">
+              ${demo.pizzaSizes
+                .map(
+                  (sz) => `
+                <button
+                  type="button"
+                  onclick="setDemoSize('pizzaria', '${sz.label}')"
+                  class="rounded-lg px-3 py-1.5 text-xs font-bold border cursor-pointer ${
+                    currentPizzaSize === sz.label
+                      ? `${demo.theme.buttonClass} border-transparent`
+                      : 'bg-black/30 text-slate-200 border-white/15'
+                  }"
+                >
+                  ${sz.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const container = document.getElementById('standaloneDemoContainer');
+      container.innerHTML = `
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-navy/80 px-3.5 sm:px-4 py-3">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onclick="closeStandaloneDemo()"
+              class="rounded-xl border border-neon/40 bg-void px-3.5 py-2 text-xs font-bold text-neon hover:bg-electric/20 cursor-pointer"
+            >
+              ← Voltar para a Agência
+            </button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${DEMOS_DATA.map(
+                (item) => `
+                <button
+                  type="button"
+                  onclick="openStandaloneDemo('${item.id}')"
+                  class="rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer ${
+                    item.id === demo.id ? 'bg-electric text-white' : 'bg-white/5 text-slate-300 hover:text-white'
+                  }"
+                >
+                  ${item.brandName}
+                </button>
+              `
+              ).join('')}
+            </div>
+          </div>
+          <span class="text-xs text-slate-400">Página de Demonstração • ${demo.hash}</span>
+        </div>
+
+        <div class="rounded-3xl border ${demo.theme.border} ${demo.theme.shellBg} p-4 sm:p-8 shadow-2xl min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+            <div class="flex items-center gap-3 min-w-0">
+              ${renderDemoLogoHtml(demo, demo.logoUrl, 'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-lg', 'h-6 w-6')}
+              <div class="min-w-0">
+                <span class="inline-block rounded border ${demo.theme.badgeClass} px-2 py-0.5 text-[10px] font-bold uppercase">
+                  ${demo.nicheLabel}
+                </span>
+                <h1 class="font-display text-lg sm:text-2xl font-bold text-white truncate">${demo.brandName}</h1>
+                <p class="text-xs text-slate-300 truncate">${demo.tagline}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${categories
+                .map(
+                  (cat) => `
+                <button
+                  type="button"
+                  onclick="setDemoCategory('${demo.id}', '${cat.replace(/'/g, "\'")}')"
+                  class="rounded-xl px-3 sm:px-3.5 py-2 text-xs font-bold border transition-all cursor-pointer ${
+                    activeCat === cat
+                      ? `${demo.theme.buttonClass} border-transparent`
+                      : 'bg-black/30 text-slate-200 border-white/15 hover:border-white/40'
+                  }"
+                >
+                  ${cat}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="mt-6 relative h-52 sm:h-72 rounded-2xl overflow-hidden border border-white/10">
+            <img src="${demo.heroImage}" alt="${demo.brandName}" class="h-full w-full object-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80'" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-transparent p-5 sm:p-8 flex flex-col justify-center max-w-2xl">
+              <p class="font-display text-xl sm:text-4xl font-bold text-white leading-tight">${demo.heroTitle}</p>
+              <p class="mt-2 text-xs sm:text-sm text-slate-200">${demo.heroSubtitle}</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-8 lg:grid-cols-12 min-w-0">
+            <div class="lg:col-span-8 min-w-0">
+              ${extraControlsHtml}
+
+              <div class="grid gap-5 sm:grid-cols-2">
+                ${filteredProducts
+                  .map((prod) => {
+                    let displayPrice = Number(prod.price) || 0;
+                    if (demo.id === 'pizzaria') {
+                      const szObj = (demo.pizzaSizes || []).find(
+                        (s) => s.label === demoState.selectedSizeByDemo.pizzaria
+                      ) || { multiplier: 1.25 };
+                      displayPrice = Number((displayPrice * szObj.multiplier).toFixed(2));
+                    }
+                    if (demo.id === 'acaiteria') {
+                      const chosen = demoState.selectedAddons.acaiteria || [];
+                      const addSum = (demo.addons || [])
+                        .filter((a) => chosen.includes(a.name))
+                        .reduce((acc, a) => acc + a.price, 0);
+                      displayPrice = Number((displayPrice + addSum).toFixed(2));
+                    }
+
+                    return `
+                      <div class="rounded-2xl ${demo.theme.cardBg} border border-white/10 overflow-hidden flex flex-col justify-between min-w-0">
+                        <div>
+                          <img src="${prod.image}" alt="${prod.name}" class="h-40 w-full object-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80'" />
+                          <div class="p-4">
+                            <div class="flex items-start justify-between gap-2">
+                              <h3 class="font-display text-base font-bold text-white">${prod.name}</h3>
+                              <span class="text-sm font-extrabold ${demo.theme.accentText} shrink-0">${formatBRL(displayPrice)}</span>
+                            </div>
+                            <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">${prod.desc}</p>
+                          </div>
+                        </div>
+                        <div class="px-4 pb-4">
+                          <button
+                            type="button"
+                            onclick="addToDemoCart('${demo.id}', '${prod.id}')"
+                            class="w-full rounded-xl ${demo.theme.buttonClass} py-2.5 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+                          >
+                            Adicionar ao Carrinho
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 min-w-0">
+              <div class="rounded-2xl ${demo.theme.cardBg} border ${demo.theme.border} p-5 lg:sticky lg:top-24">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                  <h2 class="font-display text-lg font-bold text-white">Seu Carrinho</h2>
+                  <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-white">${cart.reduce((s, i) => s + i.qty, 0)}</span>
+                </div>
+
+                ${
+                  cart.length === 0
+                    ? `<p class="py-8 text-center text-xs sm:text-sm text-slate-400">Adicione itens ao carrinho para testar o pedido.</p>`
+                    : `
+                  <div class="mt-4 space-y-3 max-h-72 overflow-y-auto custom-scroll pr-1">
+                    ${cart
+                      .map(
+                        (item) => `
+                      <div class="rounded-xl bg-black/35 border border-white/10 p-3">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="min-w-0">
+                            <p class="text-xs font-bold text-white truncate">${item.name}</p>
+                            ${item.detailText ? `<p class="text-[11px] text-slate-400 break-words">${item.detailText}</p>` : ''}
+                          </div>
+                          <span class="text-xs font-bold ${demo.theme.accentText} shrink-0">${formatBRL(item.unitPrice * item.qty)}</span>
+                        </div>
+                        <div class="mt-2.5 flex items-center justify-between">
+                          <span class="text-[11px] text-slate-400">${formatBRL(item.unitPrice)} un.</span>
+                          <div class="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onclick="changeCartQty('${demo.id}', '${item.id}', -1)"
+                              class="h-6 w-6 rounded bg-white/10 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
+                            >-</button>
+                            <span class="text-xs font-bold text-white">${item.qty}</span>
+                            <button
+                              type="button"
+                              onclick="changeCartQty('${demo.id}', '${item.id}', 1)"
+                              class="h-6 w-6 rounded bg-white/10 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
+                            >+</button>
+                          </div>
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                `
+                }
+
+                <div class="mt-4 border-t border-white/10 pt-4">
+                  <div class="flex items-center justify-between text-sm font-bold text-white mb-4">
+                    <span>Total do Pedido</span>
+                    <span class="text-base ${demo.theme.accentText}">${formatBRL(cartTotal)}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    ${cart.length === 0 ? 'disabled' : ''}
+                    onclick="sendDemoCartToWhatsApp('${demo.id}')"
+                    class="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:pointer-events-none py-3 text-xs font-extrabold uppercase tracking-wider text-void transition-colors cursor-pointer"
+                  >
+                    Finalizar Pedido pelo WhatsApp
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServicesAndBenefits() {
+      document.getElementById('servicesGrid').innerHTML = SERVICES_DATA.map(
+        (srv) => `
+          <div class="glass-card rounded-2xl p-6 min-w-0">
+            <span class="inline-block h-2 w-2 rounded-full bg-neon mb-3"></span>
+            <h3 class="font-display text-lg font-bold text-white">${srv.title}</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">${srv.desc}</p>
+          </div>
+        `
+      ).join('');
+
+      document.getElementById('benefitsGrid').innerHTML = BENEFITS_DATA.map(
+        (ben) => `
+          <div class="glass-card rounded-2xl p-6 min-w-0">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-electric/20 text-neon text-xs font-bold mb-3">✓</span>
+            <h3 class="font-display text-lg font-bold text-white">${ben.title}</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">${ben.desc}</p>
+          </div>
+        `
+      ).join('');
+    }
+
+    function handleBudgetSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const business = document.getElementById('businessType').value.trim();
+      const color = document.getElementById('siteColor').value.trim();
+      const goal = document.getElementById('clientGoal').value.trim();
+      const notes = document.getElementById('clientNotes').value.trim();
+
+      const lines = [
+        '*SOLICITAÇÃO DE ORÇAMENTO — SITE*',
+        `Nome: ${name}`,
+        `Qual é o seu negócio: ${business}`,
+        `Cor desejada no site: ${color}`,
+        `O que você quer: ${goal}`,
+      ];
+      if (notes) {
+        lines.push(`Detalhes adicionais: ${notes}`);
+      }
+
+      document.getElementById('formFeedback').textContent = 'Abrindo o WhatsApp com o seu resumo pronto...';
+      openWhatsApp(lines.join('\\n'));
+    }
+
+    function handleImageUpload(event, onReady) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result !== 'string') return;
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.8);
+          onReady(compressed);
+        };
+        img.onerror = () => onReady(reader.result);
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateMainLogoPreview(logoUrl) {
+      const brandName = document.getElementById('cfgBrandName').value || loadSettings().brandName;
+      renderBrandLogoBox(document.getElementById('adminMainLogoPreview'), logoUrl, brandName);
+    }
+
+    function updateDemoLogoPreview(demoId, logoUrl) {
+      const demo = DEMOS_DATA.find((d) => d.id === demoId) || DEMOS_DATA[0];
+      document.getElementById('adminDemoLogoPreview').innerHTML = renderDemoLogoHtml(
+        demo,
+        logoUrl,
+        'flex h-12 w-12 items-center justify-center rounded-xl',
+        'h-6 w-6'
+      );
+    }
+
+    function switchAdminTab(tabName) {
+      const isAgency = tabName === 'agency';
+      document.getElementById('adminSettingsForm').classList.toggle('hidden', !isAgency);
+      document.getElementById('adminDemoEditorForm').classList.toggle('hidden', isAgency);
+
+      document.getElementById('tabAgencyBtn').className = isAgency
+        ? 'rounded-xl bg-electric px-4 py-2 text-xs font-bold uppercase tracking-wider text-white cursor-pointer'
+        : 'rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-200 hover:border-neon/40 cursor-pointer';
+
+      document.getElementById('tabDemosBtn').className = !isAgency
+        ? 'rounded-xl bg-electric px-4 py-2 text-xs font-bold uppercase tracking-wider text-white cursor-pointer'
+        : 'rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-200 hover:border-neon/40 cursor-pointer';
+
+      if (!isAgency) {
+        const currentSel = document.getElementById('adminDemoSelect').value || demoState.activeDemoId || DEMOS_DATA[0].id;
+        populateAdminDemoSelect(currentSel);
+        loadDemoIntoEditor(currentSel);
+      }
+    }
+
+    function populateAdminDemoSelect(selectedId) {
+      const sel = document.getElementById('adminDemoSelect');
+      sel.innerHTML = DEMOS_DATA.map(
+        (d) => `<option value="${d.id}" ${d.id === selectedId ? 'selected' : ''}>${d.nicheLabel} — ${d.brandName}</option>`
+      ).join('');
+    }
+
+    function renderDemoProductRows(products) {
+      const list = document.getElementById('demoProductsEditorList');
+      list.innerHTML = products
+        .map(
+          (prod, idx) => `
+        <div class="rounded-2xl border border-white/10 bg-void/70 p-4 space-y-3" data-prod-row>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-neon">Item #${idx + 1}</span>
+            <button
+              type="button"
+              onclick="removeDemoProductRow(${idx})"
+              class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+            >
+              Remover
+            </button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <input type="text" data-field="name" value="${escapeAttr(prod.name)}" placeholder="Nome do item" class="admin-input" required />
+            <input type="text" data-field="category" value="${escapeAttr(prod.category)}" placeholder="Categoria" class="admin-input" required />
+            <input type="number" step="0.01" min="0" data-field="price" value="${Number(prod.price) || 0}" placeholder="Preço (R$)" class="admin-input" required />
+          </div>
+          <input type="text" data-field="desc" value="${escapeAttr(prod.desc)}" placeholder="Descrição do item" class="admin-input" />
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="file"
+              accept="image/*"
+              onchange="handleImageUpload(event, (dataUrl) => { this.closest('[data-prod-row]').querySelector('[data-field="image"]').value = dataUrl; })"
+              class="text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-white/15 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-white cursor-pointer"
+            />
+            <input type="text" data-field="image" value="${escapeAttr(prod.image)}" placeholder="URL ou imagem do item" class="admin-input flex-1 min-w-[180px]" required />
+          </div>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function collectProductsFromEditor() {
+      const rows = Array.from(document.querySelectorAll('#demoProductsEditorList [data-prod-row]'));
+      return rows.map((row, idx) => ({
+        id: `item-${idx + 1}-${Date.now()}`,
+        name: row.querySelector('[data-field="name"]').value.trim() || `Item ${idx + 1}`,
+        category: row.querySelector('[data-field="category"]').value.trim() || 'Geral',
+        price: parseFloat(row.querySelector('[data-field="price"]').value) || 0,
+        desc: row.querySelector('[data-field="desc"]').value.trim(),
+        image: row.querySelector('[data-field="image"]').value.trim() || INITIAL_DEMOS_DATA[0].products[0].image,
+      }));
+    }
+
+    function addDemoProductRow() {
+      const current = collectProductsFromEditor();
+      current.push({
+        id: `new-${Date.now()}`,
+        name: 'Novo Produto',
+        category: 'Destaques',
+        price: 19.9,
+        desc: 'Descrição do produto.',
+        image: INITIAL_DEMOS_DATA[0].products[0].image,
+      });
+      renderDemoProductRows(current);
+    }
+
+    function removeDemoProductRow(index) {
+      const current = collectProductsFromEditor();
+      if (current.length <= 1) return;
+      current.splice(index, 1);
+      renderDemoProductRows(current);
+    }
+
+    function loadDemoIntoEditor(demoId) {
+      const demo = DEMOS_DATA.find((d) => d.id === demoId) || DEMOS_DATA[0];
+      document.getElementById('demoCfgLogoUrl').value = demo.logoUrl || '';
+      document.getElementById('demoCfgLogoFile').value = '';
+      document.getElementById('demoCfgBrandName').value = demo.brandName || '';
+      document.getElementById('demoCfgTagline').value = demo.tagline || '';
+      document.getElementById('demoCfgHeroTitle').value = demo.heroTitle || '';
+      document.getElementById('demoCfgHeroSubtitle').value = demo.heroSubtitle || '';
+      document.getElementById('demoCfgHeroImage').value = demo.heroImage || '';
+      document.getElementById('demoCfgCategories').value = (demo.categories || []).join(', ');
+      document.getElementById('demoEditorFeedback').textContent = '';
+      updateDemoLogoPreview(demo.id, demo.logoUrl || '');
+      renderDemoProductRows(demo.products || []);
+    }
+
+    function saveCurrentDemoConfig(event) {
+      event.preventDefault();
+      const demoId = document.getElementById('adminDemoSelect').value;
+      const idx = DEMOS_DATA.findIndex((d) => d.id === demoId);
+      if (idx === -1) return;
+
+      const rawCats = document
+        .getElementById('demoCfgCategories')
+        .value.split(',')
+        .map((c) => c.trim())
+        .filter(Boolean);
+
+      const categories = rawCats.length ? rawCats : ['Todos'];
+      const updatedProducts = collectProductsFromEditor();
+
+      DEMOS_DATA[idx] = {
+        ...DEMOS_DATA[idx],
+        logoUrl: document.getElementById('demoCfgLogoUrl').value.trim(),
+        brandName: document.getElementById('demoCfgBrandName').value.trim() || INITIAL_DEMOS_DATA[idx].brandName,
+        tagline: document.getElementById('demoCfgTagline').value.trim() || INITIAL_DEMOS_DATA[idx].tagline,
+        heroTitle: document.getElementById('demoCfgHeroTitle').value.trim() || INITIAL_DEMOS_DATA[idx].heroTitle,
+        heroSubtitle: document.getElementById('demoCfgHeroSubtitle').value.trim() || INITIAL_DEMOS_DATA[idx].heroSubtitle,
+        heroImage: document.getElementById('demoCfgHeroImage').value.trim() || INITIAL_DEMOS_DATA[idx].heroImage,
+        categories,
+        products: updatedProducts.length ? updatedProducts : INITIAL_DEMOS_DATA[idx].products,
+      };
+
+      saveDemosData(DEMOS_DATA);
+      pushStateToFirebase();
+      renderPortfolioShowcase();
+      if (demoState.activeDemoId === demoId) {
+        renderStandaloneDemo();
+      }
+      document.getElementById('demoEditorFeedback').textContent = 'Alterações salvas e aplicadas ao minisite!';
+    }
+
+    function resetCurrentDemoToDefault() {
+      const demoId = document.getElementById('adminDemoSelect').value;
+      const def = INITIAL_DEMOS_DATA.find((d) => d.id === demoId);
+      const idx = DEMOS_DATA.findIndex((d) => d.id === demoId);
+      if (!def || idx === -1) return;
+
+      DEMOS_DATA[idx] = deepClone(def);
+      saveDemosData(DEMOS_DATA);
+      pushStateToFirebase();
+      renderPortfolioShowcase();
+      loadDemoIntoEditor(demoId);
+      if (demoState.activeDemoId === demoId) {
+        renderStandaloneDemo();
+      }
+      document.getElementById('demoEditorFeedback').textContent = 'Minisite restaurado para o padrão original.';
+    }
+
+
+    function toggleCornerMenu(event) {
+      if (event) event.stopPropagation();
+      const dd = document.getElementById('cornerMoreDropdown');
+      if (dd) dd.classList.toggle('hidden');
+    }
+
+    function closeCornerMenu() {
+      const dd = document.getElementById('cornerMoreDropdown');
+      if (dd) dd.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('cornerMoreMenuWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        closeCornerMenu();
+      }
+    });
+
+    function openAdminAuth() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('adminModal').classList.add('flex');
+      document.getElementById('adminAuthBox').classList.remove('hidden');
+      document.getElementById('adminPanelWorkspace').classList.add('hidden');
+      document.getElementById('adminAuthError').textContent = '';
+      document.getElementById('adminPassInput').value = '';
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+      document.getElementById('adminModal').classList.remove('flex');
+    }
+
+    function verifyAdminPass() {
+      const pass = document.getElementById('adminPassInput').value;
+      if (pass === 'admin123') {
+        const cfg = loadSettings();
+        document.getElementById('cfgBrandName').value = cfg.brandName;
+        document.getElementById('cfgBrandLogoUrl').value = cfg.brandLogoUrl || '';
+        document.getElementById('cfgBrandLogoFile').value = '';
+        document.getElementById('cfgWhatsapp').value = cfg.whatsappNumber;
+        document.getElementById('cfgInstagram').value = cfg.instagramUrl;
+        document.getElementById('cfgSubheadline').value = cfg.subheadline;
+        updateMainLogoPreview(cfg.brandLogoUrl || '');
+
+        document.getElementById('adminAuthBox').classList.add('hidden');
+        document.getElementById('adminPanelWorkspace').classList.remove('hidden');
+        switchAdminTab('agency');
+      } else {
+        document.getElementById('adminAuthError').textContent = 'Senha incorreta. Use admin123 para testar.';
+      }
+    }
+
+    function saveAdminSettings(event) {
+      event.preventDefault();
+      const updated = {
+        brandName: document.getElementById('cfgBrandName').value.trim() || DEFAULT_SETTINGS.brandName,
+        brandLogoUrl: document.getElementById('cfgBrandLogoUrl').value.trim(),
+        whatsappNumber: document.getElementById('cfgWhatsapp').value.trim() || DEFAULT_SETTINGS.whatsappNumber,
+        instagramUrl: document.getElementById('cfgInstagram').value.trim() || DEFAULT_SETTINGS.instagramUrl,
+        subheadline: document.getElementById('cfgSubheadline').value.trim() || DEFAULT_SETTINGS.subheadline,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      pushStateToFirebase();
+      applySettings();
+      closeAdminModal();
+    }
+
+    function resetAdminSettings() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(DEMOS_STORAGE_KEY);
+      DEMOS_DATA = loadDemosData();
+      pushStateToFirebase();
+      applySettings();
+      renderPortfolioShowcase();
+      if (demoState.activeDemoId) {
+        renderStandaloneDemo();
+      }
+      closeAdminModal();
+    }
+
+    function syncRouteWithHash() {
+      const hash = window.location.hash;
+      const matchedDemo = DEMOS_DATA.find((d) => d.hash === hash);
+      if (matchedDemo) {
+        openStandaloneDemo(matchedDemo.id, false);
+      } else if (demoState.activeDemoId) {
+        closeStandaloneDemo(false);
+      }
+    }
+
+    window.addEventListener('hashchange', syncRouteWithHash);
+
+    applySettings();
+    renderPortfolioShowcase();
+    renderServicesAndBenefits();
+    syncRouteWithHash();
+    initFirebaseSync();
+  </script>
+</body>
+</html>
